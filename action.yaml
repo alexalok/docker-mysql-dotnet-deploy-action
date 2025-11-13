@@ -122,7 +122,7 @@ runs:
 
   - name: Install dotnet-ef
     shell: bash
-    run: dotnet tool install dotnet-ef -g
+    run: dotnet tool install --global dotnet-ef --version 9.0.*
 
   - name: Apply migration to a clone database
     shell: bash
