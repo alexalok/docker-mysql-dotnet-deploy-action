@@ -45,6 +45,10 @@ inputs:
     description: 'Extra args to pass to dotnet ef invocations'
     required: false
     default: ""
+  ef-tool-version:
+    description: 'Version of dotnet-ef tool to install (default: latest available)'
+    required: false
+    default: "*"
     
   mysqldump-extra-args:
     description: 'Extra args to pass to mysqldump invocations (optional)'
@@ -122,7 +126,7 @@ runs:
 
   - name: Install dotnet-ef
     shell: bash
-    run: dotnet tool install --global dotnet-ef --version 9.0.*
+    run: dotnet tool install --global dotnet-ef --version '${{ inputs.ef-tool-version }}'
 
   - name: Apply migration to a clone database
     shell: bash
